@@ -1,0 +1,15 @@
+# NexOps local — configuración de ejemplo.
+# El agente local NO necesita llaves de ningún servicio en la nube: la inferencia
+# corre en la máquina. Copia este archivo a .env y ajusta solo si cambias el modelo.
+# NUNCA escribas llaves, tokens ni contraseñas en este archivo ni en el repositorio.
+
+# Ruta del modelo local (relativa a la raíz del repo). Por defecto:
+# models/Qwen2.5-3B-Instruct-int4-ov
+NEXOPS_MODELO=models/Qwen2.5-3B-Instruct-int4-ov
+
+# Dispositivo de inferencia OpenVINO: CPU (recomendado), GPU o NPU.
+NEXOPS_DISPOSITIVO=CPU
+
+# NEXOPS_MOCK_LLM=1 → usa el doble de pruebas en vez del modelo real (para
+# correr las pruebas sin cargar el modelo de ~1,78 GB).
+NEXOPS_MOCK_LLM=0

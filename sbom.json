@@ -1,0 +1,126 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:nexops-5-local-sbom-2026-12-08",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T19:00:00-06:00",
+    "component": {
+      "type": "application",
+      "name": "nexops-5-local",
+      "version": "1.0.0",
+      "description": "NexOps local: agente de mesa de ayuda con modelo local (Proyecto 5, Intel/Infotec)",
+      "supplier": {
+        "name": "Luis Adolfo López"
+      }
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "openvino-genai",
+      "version": "2026.5.0.0",
+      "supplier": "PyPI",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino",
+      "version": "2026.5.0",
+      "supplier": "PyPI",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openvino-tokenizers",
+      "version": "2026.5.0.0",
+      "supplier": "PyPI",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "supplier": "PyPI",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "huggingface-hub",
+      "version": "2.6.0",
+      "supplier": "PyPI",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "Qwen2.5-3B-Instruct-int4-ov",
+      "version": "EmbeddedLLM/Qwen2.5-3B-Instruct-int4-sym-ov",
+      "supplier": "Hugging Face (EmbeddedLLM; base Qwen)",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "base-model",
+          "value": "Qwen/Qwen2.5-3B-Instruct"
+        },
+        {
+          "name": "parameters",
+          "value": "3090000000"
+        },
+        {
+          "name": "precision",
+          "value": "INT4 symmetric weight-only"
+        },
+        {
+          "name": "size-bytes",
+          "value": "1776575940"
+        },
+        {
+          "name": "download-url",
+          "value": "https://huggingface.co/EmbeddedLLM/Qwen2.5-3B-Instruct-int4-sym-ov"
+        }
+      ]
+    }
+  ]
+}

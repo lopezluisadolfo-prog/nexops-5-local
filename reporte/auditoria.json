@@ -1,0 +1,31 @@
+{
+  "generado": "2026-12-08 19:13:10",
+  "modelo": "MockLLM (doble de pruebas)",
+  "entradas": [
+    {
+      "hilo": "demo",
+      "herramienta": "listar_tickets_abiertos",
+      "argumentos": {},
+      "veredicto": "permitir",
+      "motivo": "dentro de la política"
+    },
+    {
+      "hilo": "demo",
+      "herramienta": "estimar_prioridad",
+      "argumentos": {
+        "ticket_id": "NX-204"
+      },
+      "veredicto": "permitir",
+      "motivo": "dentro de la política"
+    },
+    {
+      "hilo": "demo",
+      "herramienta": "leer_ticket",
+      "argumentos": {
+        "ticket_id": "NX-204"
+      },
+      "veredicto": "permitir",
+      "motivo": "dentro de la política"
+    }
+  ]
+}

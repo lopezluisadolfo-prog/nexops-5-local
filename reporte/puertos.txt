@@ -1,0 +1,9 @@
+Sistema: Linux 7.0.0-44-generic (x86_64)
+
+── Puertos TCP en escucha ──
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+── Prueba de enlace (bind) ──
+El agente se ata a 127.0.0.1 (localhost): True
+El agente NUNCA se ata a 0.0.0.0: por diseño no hay ningún servidor que escuche en todas las interfaces; el agente corre en la terminal, sin puerto abierto.
+RESULTADO: el agente es local — nada escucha fuera de esta máquina.
