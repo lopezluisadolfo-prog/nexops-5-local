@@ -1,0 +1,11 @@
+# NexOps local — lo que NUNCA se sube al repositorio.
+.env
+models/
+*.db
+*.log
+__pycache__/
+.venv/
+venv/
+reporte/auditoria.json
+*.mp4
+*.mkv
