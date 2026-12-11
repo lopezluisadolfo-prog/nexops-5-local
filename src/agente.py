@@ -76,11 +76,23 @@ class Agente:
                 r["error"] = f"{type(e).__name__}: {str(e)[:150]}"
                 break
             accion = _extraer_json(crudo)
-            if not accion or "respuesta" in accion:
-                r["respuesta"] = (accion or {}).get("respuesta") or (crudo or "").strip()
+            if not accion or "respuesta" in accion or "answer" in accion:
+                texto = (accion or {}).get("respuesta") or (accion or {}).get("answer")
+                if not texto:
+                    # JSON con comillas internas sin escapar: rescatar el texto de la respuesta.
+                    m = re.search(r'"(?:respuesta|answer)"\s*:\s*"(.*)"\s*\}', crudo or "", re.S)
+                    texto = m.group(1) if m else (crudo or "").strip()
+                r["respuesta"] = texto
                 break
-            nombre = accion.get("herramienta", "")
-            args = accion.get("argumentos", {}) or {}
+            # El modelo local puede usar "nombre"/"name" en vez de "herramienta".
+            nombre = (accion.get("herramienta") or accion.get("nombre")
+                      or accion.get("name") or accion.get("tool") or "")
+            args = accion.get("argumentos") or accion.get("arguments") or accion.get("args") or {}
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = {}
             veredicto, motivo = decidir({"name": nombre, "args": args}, herramientas.TIER, uso)
             uso[nombre] += 1
             if veredicto == "escalar":

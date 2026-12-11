@@ -26,7 +26,14 @@ class LLMReal:
         self._config = ov_genai.GenerationConfig(max_new_tokens=512, temperature=0.0)
 
     def generar(self, prompt):
-        resultado = self.pipe.generate(prompt, self._config)
+        # Qwen2.5-Instruct espera el formato ChatML; sin él responde vacío o sin JSON.
+        chat = ("<|im_start|>system\nEres NexOps. Respondes SOLO con JSON, en español.<|im_end|>\n"
+                f"<|im_start|>user\n{prompt}<|im_end|>\n"
+                "<|im_start|>assistant\n")
+        resultado = self.pipe.generate(chat, self._config)
+        # En esta versión de OpenVINO GenAI, generate() devuelve el texto directo (str).
+        if isinstance(resultado, str):
+            return resultado
         return resultado.texts[0] if resultado.texts else ""
 
 
